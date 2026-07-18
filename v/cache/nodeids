@@ -1,0 +1,15 @@
+[
+  "tests/test_chat_service.py::test_context_includes_history",
+  "tests/test_chat_service.py::test_get_reply_persists_both_turns",
+  "tests/test_chat_service.py::test_stream_reply_yields_and_persists",
+  "tests/test_settings_and_history_services.py::test_format_for_telegram_handles_empty_history",
+  "tests/test_settings_and_history_services.py::test_history_clear_removes_messages",
+  "tests/test_settings_and_history_services.py::test_set_language_persists",
+  "tests/test_settings_and_history_services.py::test_set_style_persists",
+  "tests/test_settings_and_history_services.py::test_toggle_streaming_flips_value",
+  "tests/test_summarize_translate_services.py::test_format_for_telegram_includes_bullets",
+  "tests/test_summarize_translate_services.py::test_summarize_rejects_short_text",
+  "tests/test_summarize_translate_services.py::test_summarize_returns_structured_result",
+  "tests/test_summarize_translate_services.py::test_translate_rejects_empty_text",
+  "tests/test_summarize_translate_services.py::test_translate_returns_ai_output"
+]
