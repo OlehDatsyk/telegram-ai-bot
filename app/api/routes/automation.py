@@ -1,5 +1,5 @@
 """HTTP API used by automation platforms (n8n, Zapier, Make) and other
-external systems to trigger AI actions programmatically — independent of
+external systems to trigger AI actions programmatically - independent of
 the Telegram webhook.
 """
 

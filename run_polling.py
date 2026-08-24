@@ -32,13 +32,9 @@ def main() -> None:
 
     settings = get_settings()
     if not settings.telegram_bot_token:
-        raise SystemExit(
-            "TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it in."
-        )
+        raise SystemExit("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it in.")
     if not settings.openai_api_key:
-        logger.warning(
-            "OPENAI_API_KEY is not set — AI features will fail until you configure it."
-        )
+        logger.warning("OPENAI_API_KEY is not set - AI features will fail until you configure it.")
 
     asyncio.run(_init_database())
 

@@ -1,7 +1,7 @@
 """Prompt templates used across the application.
 
 Centralizing prompts here makes them easy to review, version, and tune
-without touching business logic — a common prompt-engineering best
+without touching business logic - a common prompt-engineering best
 practice.
 """
 
@@ -17,7 +17,7 @@ BASE_SYSTEM_PROMPT = (
 )
 
 STYLE_INSTRUCTIONS: dict[ResponseStyle, str] = {
-    ResponseStyle.CONCISE: "Keep replies very short — 1 to 3 sentences whenever possible.",
+    ResponseStyle.CONCISE: "Keep replies very short - 1 to 3 sentences whenever possible.",
     ResponseStyle.BALANCED: "Keep replies clear and moderately detailed.",
     ResponseStyle.DETAILED: "Provide thorough, well-structured, in-depth replies.",
 }
@@ -38,18 +38,18 @@ SUMMARIZE_PROMPT_TEMPLATE = (
     "1. A one-sentence TL;DR.\n"
     "2. 3-5 bullet points with the key facts.\n"
     "Use Telegram Markdown formatting.\n\n"
-    "TEXT:\n\"\"\"\n{text}\n\"\"\""
+    'TEXT:\n"""\n{text}\n"""'
 )
 
 TRANSLATE_PROMPT_TEMPLATE = (
     "Translate the following text into {target_language}. "
     "Preserve tone and meaning. Return only the translated text, "
-    "with no extra commentary.\n\nTEXT:\n\"\"\"\n{text}\n\"\"\""
+    'with no extra commentary.\n\nTEXT:\n"""\n{text}\n"""'
 )
 
 PLANNING_PROMPT_TEMPLATE = (
     "Break the following user goal into a short, numbered, actionable plan "
-    "(3-7 steps). Be concrete and practical.\n\nGOAL:\n\"\"\"\n{goal}\n\"\"\""
+    '(3-7 steps). Be concrete and practical.\n\nGOAL:\n"""\n{goal}\n"""'
 )
 
 # JSON schema used for the /summarize structured-output mode.

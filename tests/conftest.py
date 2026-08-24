@@ -65,10 +65,9 @@ class InMemoryUserSettingsRepository(UserSettingsRepository):
             existing = UserSettings(user_id=user_id)
             self._store[user_id] = existing
         # Return a copy so callers mutating the result don't silently
-        # mutate the stored record before calling save() — mirrors the
+        # mutate the stored record before calling save() - mirrors the
         # real SQLite repository, which always builds a fresh object.
         return existing.model_copy()
-
 
     async def save(self, settings: UserSettings) -> None:
         self._store[settings.user_id] = settings

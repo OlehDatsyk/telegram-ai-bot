@@ -1,7 +1,7 @@
 """OpenAI implementation of :class:`AIClient` using the Responses API.
 
 The Responses API (``client.responses.create`` / ``client.responses.stream``)
-is OpenAI's current recommended interface — it replaces the older
+is OpenAI's current recommended interface - it replaces the older
 Chat Completions API for new integrations and natively supports
 structured JSON output, streaming, and multi-turn context.
 """

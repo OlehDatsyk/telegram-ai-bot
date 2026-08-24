@@ -22,13 +22,13 @@ logger = get_logger(__name__)
 WELCOME_MESSAGE = (
     "👋 *Welcome to Telegram AI Bot!*\n\n"
     "I'm an AI assistant powered by OpenAI. Here's what I can do:\n\n"
-    "💬 /chat _<message>_ — chat with the AI (also works with plain messages)\n"
-    "📝 /summarize _<text>_ — summarize long text\n"
-    "🌐 /translate _<lang>_ _<text>_ — translate text\n"
-    "⚙️ /settings — view or change your preferences\n"
-    "🕘 /history — view your recent conversation\n"
-    "🧹 /clear — clear your conversation history\n"
-    "❓ /help — show this message again"
+    "💬 /chat _<message>_ - chat with the AI (also works with plain messages)\n"
+    "📝 /summarize _<text>_ - summarize long text\n"
+    "🌐 /translate _<lang>_ _<text>_ - translate text\n"
+    "⚙️ /settings - view or change your preferences\n"
+    "🕘 /history - view your recent conversation\n"
+    "🧹 /clear - clear your conversation history\n"
+    "❓ /help - show this message again"
 )
 
 HELP_MESSAGE = WELCOME_MESSAGE
@@ -55,7 +55,7 @@ async def _run_chat_turn(update: Update, context: ContextTypes.DEFAULT_TYPE, tex
 
     try:
         if settings.streaming_enabled:
-            sent = await update.message.reply_text("…")
+            sent = await update.message.reply_text("...")
             buffer = ""
             last_edit_len = 0
             async for chunk in container.chat_service.stream_reply(user_id, text):

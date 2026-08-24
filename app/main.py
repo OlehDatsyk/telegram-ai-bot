@@ -57,7 +57,7 @@ async def lifespan(app: FastAPI):
                 "Run `python run_polling.py` separately to receive Telegram updates."
             )
     else:
-        logger.warning("TELEGRAM_BOT_TOKEN not set — Telegram integration disabled.")
+        logger.warning("TELEGRAM_BOT_TOKEN not set - Telegram integration disabled.")
 
     yield
 

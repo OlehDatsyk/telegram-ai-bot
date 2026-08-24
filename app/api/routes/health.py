@@ -1,4 +1,4 @@
-"""Health check endpoint — used by uptime monitors and automation platforms."""
+"""Health check endpoint - used by uptime monitors and automation platforms."""
 
 from __future__ import annotations
 

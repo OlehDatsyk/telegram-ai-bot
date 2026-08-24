@@ -2,7 +2,7 @@
 
 All runtime configuration is loaded from environment variables (and an
 optional local ``.env`` file) using ``pydantic-settings``. Never hardcode
-secrets in source code — see ``.env.example`` for the full list of
+secrets in source code - see ``.env.example`` for the full list of
 supported variables.
 """
 
@@ -44,9 +44,7 @@ class Settings(BaseSettings):
     telegram_webhook_secret: str = Field(
         default="", description="Secret token used to validate webhook requests"
     )
-    use_webhook: bool = Field(
-        default=False, description="If False, the bot uses long polling"
-    )
+    use_webhook: bool = Field(default=False, description="If False, the bot uses long polling")
     admin_user_ids: str = Field(
         default="", description="Comma separated list of Telegram admin user IDs"
     )

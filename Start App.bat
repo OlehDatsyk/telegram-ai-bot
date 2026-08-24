@@ -3,9 +3,9 @@ setlocal enabledelayedexpansion
 title Telegram AI Bot - Launcher
 cd /d "%~dp0"
 
-echo ================================================
-echo   Telegram AI Bot - Windows Launcher
-echo ================================================
+echo ================================================================
+echo   Telegram AI Bot - Windows Launcher (Was made by Oleh Datsyk)
+echo ================================================================
 echo.
 
 REM --- 1. Check Python is installed ---------------------------------------

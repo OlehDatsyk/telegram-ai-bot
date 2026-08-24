@@ -2,7 +2,7 @@
 
 These are plain, framework-agnostic data structures representing the core
 concepts of the application. They must never import from FastAPI,
-python-telegram-bot, or the OpenAI SDK — that is what keeps the domain
+python-telegram-bot, or the OpenAI SDK - that is what keeps the domain
 layer independent (Clean Architecture).
 """
 

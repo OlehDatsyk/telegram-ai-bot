@@ -1,7 +1,7 @@
 """Abstract interfaces (ports) that the domain layer depends on.
 
 Concrete implementations live in ``app/infrastructure``. Nothing in this
-file may import an infrastructure module — dependencies point inward, as
+file may import an infrastructure module - dependencies point inward, as
 required by Clean Architecture.
 """
 

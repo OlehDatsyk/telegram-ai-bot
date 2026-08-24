@@ -1,7 +1,7 @@
 """Composition root: wires infrastructure implementations into services.
 
 This is the single place in the codebase where concrete infrastructure
-classes are instantiated and handed to the framework-agnostic services —
+classes are instantiated and handed to the framework-agnostic services -
 everything else depends only on the abstract interfaces in
 ``app.domain.interfaces``.
 """

@@ -7,9 +7,9 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 
-echo "================================================"
-echo "  Telegram AI Bot - macOS Launcher"
-echo "================================================"
+echo "=============================================================="
+echo "  Telegram AI Bot - macOS Launcher (Was made by Oleh Datsyk)"
+echo "=============================================================="
 echo
 
 # --- 1. Check Python is installed -----------------------------------------

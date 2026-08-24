@@ -1,7 +1,7 @@
-# Zapier Workflow — Telegram AI Bot Digest
+# Zapier Workflow - Telegram AI Bot Digest
 
 > **Note on format:** Unlike n8n or Make, Zapier does not support importing a
-> raw JSON file to recreate a Zap — Zaps are built in the Zapier web editor
+> raw JSON file to recreate a Zap - Zaps are built in the Zapier web editor
 > or shared via a "Zap template" link. The JSON below is a **structured
 > reference** of exactly what to configure at each step, so you can
 > reproduce the Zap in a couple of minutes.
@@ -21,7 +21,7 @@ to a Telegram chat via `/api/v1/chat` (with `deliver_to_telegram: true`).
 | 3 | **Webhooks by Zapier** | POST | URL: `{{TELEGRAM_AI_BOT_URL}}/api/v1/summarize` |
 | 4 | **Webhooks by Zapier** | POST | URL: `{{TELEGRAM_AI_BOT_URL}}/api/v1/chat` |
 
-### Step 3 — Summarize the email body
+### Step 3 - Summarize the email body
 
 - **URL:** `https://your-bot-domain.com/api/v1/summarize`
 - **Payload Type:** `json`
@@ -35,7 +35,7 @@ to a Telegram chat via `/api/v1/chat` (with `deliver_to_telegram: true`).
 
 - **Headers:** `Content-Type: application/json`
 
-### Step 4 — Send the summary to Telegram
+### Step 4 - Send the summary to Telegram
 
 - **URL:** `https://your-bot-domain.com/api/v1/chat`
 - **Payload Type:** `json`

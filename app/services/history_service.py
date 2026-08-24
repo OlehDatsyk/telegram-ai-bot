@@ -27,6 +27,6 @@ class HistoryService:
         lines = []
         for msg in messages:
             speaker = "🧑 You" if msg.role.value == "user" else "🤖 Bot"
-            snippet = msg.content if len(msg.content) <= 200 else msg.content[:200] + "…"
+            snippet = msg.content if len(msg.content) <= 200 else msg.content[:200] + "..."
             lines.append(f"*{speaker}:* {snippet}")
         return "\n\n".join(lines)
