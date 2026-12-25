@@ -202,6 +202,8 @@ ruff check .
 Tests use in-memory fake implementations of `AIClient`,
 `ConversationRepository`, and `UserSettingsRepository` (see
 `tests/conftest.py`) - no network calls, no API keys required.
+GitHub Actions runs `ruff check .` and the tests on every push to `main`
+and every pull request.
 
 ---
 
