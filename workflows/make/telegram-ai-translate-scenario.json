@@ -32,7 +32,8 @@
         "url": "{{env.TELEGRAM_AI_BOT_URL}}/api/v1/translate",
         "method": "post",
         "headers": [
-          { "name": "Content-Type", "value": "application/json" }
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "X-API-Key", "value": "{{env.TELEGRAM_AI_BOT_API_KEY}}" }
         ],
         "bodyType": "raw",
         "contentType": "application/json",
@@ -51,7 +52,8 @@
         "url": "{{env.TELEGRAM_AI_BOT_URL}}/api/v1/chat",
         "method": "post",
         "headers": [
-          { "name": "Content-Type", "value": "application/json" }
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "X-API-Key", "value": "{{env.TELEGRAM_AI_BOT_API_KEY}}" }
         ],
         "bodyType": "raw",
         "contentType": "application/json",

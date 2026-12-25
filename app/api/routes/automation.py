@@ -5,7 +5,9 @@ the Telegram webhook.
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+import hmac
+
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
 
 from app.api.schemas import (
     ChatRequest,
@@ -18,11 +20,26 @@ from app.api.schemas import (
     TranslateResponse,
 )
 from app.container import Container, get_container
+from app.core.config import get_settings
 from app.core.exceptions import AIServiceError, AppError
 from app.core.logging import get_logger
 
 logger = get_logger(__name__)
-router = APIRouter(prefix="/api/v1", tags=["automation"])
+
+
+def require_api_key(x_api_key: str | None = Header(default=None)) -> None:
+    """Check X-API-Key against AUTOMATION_API_KEY, when one is configured.
+
+    These endpoints spend OpenAI credits, read any user's history and can
+    message any Telegram user through the bot, so set a key whenever the
+    server is reachable from outside.
+    """
+    expected = get_settings().automation_api_key
+    if expected and not hmac.compare_digest((x_api_key or "").encode(), expected.encode()):
+        raise HTTPException(status_code=401, detail="Invalid or missing X-API-Key header")
+
+
+router = APIRouter(prefix="/api/v1", tags=["automation"], dependencies=[Depends(require_api_key)])
 
 
 def _get_container() -> Container:

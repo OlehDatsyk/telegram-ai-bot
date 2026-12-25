@@ -33,7 +33,7 @@ to a Telegram chat via `/api/v1/chat` (with `deliver_to_telegram: true`).
 }
 ```
 
-- **Headers:** `Content-Type: application/json`
+- **Headers:** `Content-Type: application/json`, plus `X-API-Key: <your AUTOMATION_API_KEY>` if the server sets one
 
 ### Step 4 - Send the summary to Telegram
 
@@ -49,7 +49,7 @@ to a Telegram chat via `/api/v1/chat` (with `deliver_to_telegram: true`).
 }
 ```
 
-- **Headers:** `Content-Type: application/json`
+- **Headers:** `Content-Type: application/json`, plus `X-API-Key: <your AUTOMATION_API_KEY>` if the server sets one
 
 ## Reference blueprint (for documentation/versioning purposes)
 
@@ -71,6 +71,7 @@ to a Telegram chat via `/api/v1/chat` (with `deliver_to_telegram: true`).
       "app": "Webhooks by Zapier",
       "event": "POST",
       "url": "{{TELEGRAM_AI_BOT_URL}}/api/v1/summarize",
+      "headers": { "X-API-Key": "{{TELEGRAM_AI_BOT_API_KEY}}" },
       "payload_type": "json",
       "data": { "text": "{{gmail.body_plain}}" }
     },
@@ -78,6 +79,7 @@ to a Telegram chat via `/api/v1/chat` (with `deliver_to_telegram: true`).
       "app": "Webhooks by Zapier",
       "event": "POST",
       "url": "{{TELEGRAM_AI_BOT_URL}}/api/v1/chat",
+      "headers": { "X-API-Key": "{{TELEGRAM_AI_BOT_API_KEY}}" },
       "payload_type": "json",
       "data": {
         "user_id": "{{env.TELEGRAM_ADMIN_CHAT_ID}}",

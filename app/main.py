@@ -35,6 +35,11 @@ async def lifespan(app: FastAPI):
     container = get_container()
 
     logger.info("Starting up %s (env=%s)", settings.app_name, settings.app_env)
+    if not settings.automation_api_key and settings.app_env != "development":
+        logger.warning(
+            "AUTOMATION_API_KEY is not set: /api/v1/* accepts requests from anyone "
+            "who can reach this server."
+        )
     await container.database.init()
 
     telegram_app = None

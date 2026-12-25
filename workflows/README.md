@@ -6,7 +6,9 @@ popular no-code automation platforms.
 
 All three examples assume your bot's FastAPI server is reachable at a
 public URL - set that URL as `TELEGRAM_AI_BOT_URL` in the platform's
-environment/variable settings.
+environment/variable settings. If the server has `AUTOMATION_API_KEY` set,
+also set it as `TELEGRAM_AI_BOT_API_KEY`; the workflows send it in the
+`X-API-Key` header.
 
 | Platform | File | Import method |
 |----------|------|----------------|
