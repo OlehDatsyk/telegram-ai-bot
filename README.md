@@ -161,6 +161,11 @@ GET  /api/v1/history/{user_id}
 GET  /health
 ```
 
+These endpoints spend OpenAI credits, return any user's history and can
+message any Telegram user through the bot. Set `AUTOMATION_API_KEY` and
+send it as an `X-API-Key` header from your automations; when it is set,
+requests without the right key get `401`. (`/health` stays open.)
+
 Ready-to-import example workflows live in [`workflows/`](workflows/):
 
 - **`workflows/n8n/telegram-ai-digest-workflow.json`** - scheduled Google Sheets -> summarize -> Telegram digest
@@ -214,6 +219,8 @@ and every pull request.
   HTTPS-terminating reverse proxy or PaaS (Render, Railway, Fly.io, etc.).
 - Set `TELEGRAM_WEBHOOK_SECRET` to a random string; the webhook route
   validates the `X-Telegram-Bot-Api-Secret-Token` header against it.
+- Set `AUTOMATION_API_KEY` to a random string so only your automations can
+  call `/api/v1/*` (they send it as `X-API-Key`).
 - SQLite is fine for small-to-medium deployments. For heavier workloads,
   implement `ConversationRepository`/`UserSettingsRepository` against
   Postgres and swap them in via `app/container.py` - no service code

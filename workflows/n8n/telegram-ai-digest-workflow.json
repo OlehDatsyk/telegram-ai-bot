@@ -43,6 +43,10 @@
       "parameters": {
         "method": "POST",
         "url": "={{$env.TELEGRAM_AI_BOT_URL}}/api/v1/summarize",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [{ "name": "X-API-Key", "value": "={{$env.TELEGRAM_AI_BOT_API_KEY}}" }]
+        },
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ text: $json.notes }) }}",
@@ -58,6 +62,10 @@
       "parameters": {
         "method": "POST",
         "url": "={{$env.TELEGRAM_AI_BOT_URL}}/api/v1/chat",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [{ "name": "X-API-Key", "value": "={{$env.TELEGRAM_AI_BOT_API_KEY}}" }]
+        },
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ user_id: Number($env.TELEGRAM_ADMIN_CHAT_ID), message: 'Daily digest:\\n' + $json.tldr, deliver_to_telegram: true }) }}",

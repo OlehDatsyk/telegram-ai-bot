@@ -60,6 +60,10 @@ class Settings(BaseSettings):
 
     # --- API server --------------------------------------------------------
     api_host: str = Field(default="0.0.0.0")
+    automation_api_key: str = Field(
+        default="",
+        description="If set, /api/v1/* requires it in the X-API-Key header",
+    )
     api_port: int = Field(default=8000)
 
     # --- Conversation memory ------------------------------------------------
